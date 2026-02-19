@@ -1,0 +1,268 @@
+:root {
+  --color-obsidian: #0a0a0a;
+  --color-gold: #d4af37;
+  --color-gold-muted: #b8860b;
+  --color-silver: #e0e0e0;
+  --color-white: #ffffff;
+  --font-primary: 'Playfair Display', serif;
+  --font-secondary: 'Montserrat', sans-serif;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-secondary);
+  background-color: var(--color-obsidian);
+  color: var(--color-white);
+  min-height: 100vh;
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#app {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  background-image: linear-gradient(rgba(10, 10, 10, 0.8), rgba(10, 10, 10, 0.9)), url('https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=1920&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  display: flex;
+  flex-direction: column;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.6) 100%);
+  pointer-events: none;
+}
+
+.hero {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  min-height: 100vh;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+}
+
+header {
+  padding-top: 2rem;
+}
+
+header .logo {
+  font-family: var(--font-primary);
+  font-size: 1.8rem;
+  letter-spacing: 0.6rem;
+  color: var(--color-gold);
+  font-weight: 300;
+}
+
+.content {
+  max-width: 800px;
+  padding: 2rem 0;
+}
+
+.subtitle {
+  font-weight: 300;
+  letter-spacing: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--color-gold);
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+}
+
+.title {
+  font-family: var(--font-primary);
+  font-size: clamp(3rem, 10vw, 6rem);
+  font-weight: 400;
+  margin-bottom: 2rem;
+  line-height: 1.1;
+  background: linear-gradient(to bottom, #fff 30%, #aaa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.description {
+  font-weight: 300;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--color-silver);
+  margin-bottom: 3.5rem;
+  opacity: 0.8;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.countdown {
+  display: flex;
+  gap: clamp(0.5rem, 3vw, 2rem);
+  justify-content: center;
+  margin-bottom: 4rem;
+  flex-wrap: wrap;
+}
+
+.time-block {
+  background: var(--glass-bg);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid var(--glass-border);
+  padding: 1.5rem;
+  min-width: clamp(80px, 15vw, 130px);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.time-block:hover {
+  transform: translateY(-10px);
+  border-color: var(--color-gold);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.number {
+  font-family: var(--font-primary);
+  font-size: clamp(1.5rem, 5vw, 3.5rem);
+  color: var(--color-gold);
+  display: block;
+  margin-bottom: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.label {
+  text-transform: uppercase;
+  font-size: 0.65rem;
+  letter-spacing: 0.2rem;
+  color: var(--color-silver);
+  opacity: 0.6;
+}
+
+.subscribe-form {
+  display: flex;
+  max-width: 500px;
+  margin: 0 auto;
+  gap: 1rem;
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  padding: 0.5rem 0.5rem 0.5rem 1.5rem;
+  border-radius: 50px;
+  border: 1px solid var(--glass-border);
+  transition: border-color 0.3s ease;
+}
+
+.subscribe-form:focus-within {
+  border-color: var(--color-gold);
+}
+
+.subscribe-form input {
+  background: transparent;
+  border: none;
+  color: white;
+  flex-grow: 1;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.subscribe-form input:focus {
+  outline: none;
+}
+
+.subscribe-form button {
+  background: var(--color-gold);
+  border: none;
+  color: var(--color-obsidian);
+  font-weight: 700;
+  letter-spacing: 0.1rem;
+  cursor: pointer;
+  padding: 0.8rem 2rem;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+  font-size: 0.8rem;
+}
+
+.subscribe-form button:hover {
+  background: var(--color-white);
+  transform: scale(1.05);
+}
+
+footer {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 2rem;
+}
+
+.launch-date {
+  font-size: 0.7rem;
+  letter-spacing: 0.25rem;
+  opacity: 0.6;
+  text-transform: uppercase;
+}
+
+.socials {
+  display: flex;
+  gap: 2rem;
+}
+
+.socials a {
+  color: white;
+  text-decoration: none;
+  font-size: 0.7rem;
+  letter-spacing: 0.15rem;
+  opacity: 0.5;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+}
+
+.socials a:hover {
+  opacity: 1;
+  color: var(--color-gold);
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 1.5rem;
+  }
+
+  .subscribe-form {
+    flex-direction: column;
+    background: transparent;
+    border: none;
+    padding: 0;
+    gap: 1rem;
+  }
+
+  .subscribe-form input {
+    background: var(--glass-bg);
+    padding: 1rem 1.5rem;
+    border-radius: 50px;
+    border: 1px solid var(--glass-border);
+  }
+
+  footer {
+    flex-direction: column;
+    gap: 2rem;
+    padding-bottom: 3rem;
+  }
+}
